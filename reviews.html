@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Reviews - MangoCar Premium Used Car Dealership</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { mango: '#FF8C42', navy: '#1B2951', charcoal: '#2D3748' },
+          fontFamily: { heading: ['Inter','sans-serif'], body: ['Inter','sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <script>window.FontAwesomeConfig = {autoReplaceSvg: 'nest'};</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    (function(){
+      try {
+        var saved = localStorage.getItem('apiBase') || localStorage.getItem('api_base') || localStorage.getItem('apiOrigin') || '';
+        if (saved && /:\s*(3000|3001)(?:\b|\/)/.test(String(saved))) { try { localStorage.removeItem('apiOrigin'); } catch(_){} saved = ''; }
+        window.__apiOrigin = saved || ('http://' + ((location && location.hostname) ? location.hostname : 'localhost') + ':3003');
+      } catch(_) {
+        window.__apiOrigin = 'http://' + ((location && location.hostname) ? location.hostname : 'localhost') + ':3003';
+      }
+    })();
+  </script>
+  <style>
+    ::-webkit-scrollbar { display: none; }
+    * { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <!-- COMPONENT: Language Selector & Header (copied from Home) -->
+  <div class="bg-gray-100 shadow-sm font-body">
+      <div class="container mx-auto px-6 py-2">
+          <div class="flex justify-end items-center space-x-4">
+              <div class="relative">
+                  <button id="languageToggle" class="flex items-center space-x-2 text-gray-700 hover:text-orange-500 font-medium transition-colors">
+                      <i class="fa-solid fa-globe text-base"></i>
+                      <span class="text-sm md:text-base">English</span>
+                      <i class="fa-solid fa-chevron-down text-xs"></i>
+                  </button>
+                  
+                  <div id="languageDropdown" class="absolute right-0 top-full mt-1 bg-white rounded-lg shadow-xl border border-gray-200 py-2 min-w-[160px] hidden z-50">
+                      <button class="w-full px-4 py-2 text-left text-sm md:text-base text-gray-700 hover:bg-gray-50 hover:text-orange-500 transition-colors flex items-center space-x-2 font-medium" data-lang="en">
+                          <img src="https://flagcdn.com/w20/us.png" alt="English" class="w-4 h-3">
+                          <span>English</span>
+                      </button>
+                      <button class="w-full px-4 py-2 text-left text-sm md:text-base text-gray-700 hover:bg-gray-50 hover:text-orange-500 transition-colors flex items-center space-x-2 font-medium" data-lang="ko">
+                          <img src="https://flagcdn.com/w20/kr.png" alt="한국어" class="w-4 h-3">
+                          <span>한국어</span>
+                      </button>
+                      <button class="w-full px-4 py-2 text-left text-sm md:text-base text-gray-700 hover:bg-gray-50 hover:text-orange-500 transition-colors flex items-center space-x-2 font-medium" data-lang="ar">
+                          <img src="https://flagcdn.com/w20/sa.png" alt="العربية" class="w-4 h-3">
+                          <span>العربية</span>
+                      </button>
+                      <button class="w-full px-4 py-2 text-left text-sm md:text-base text-gray-700 hover:bg-gray-50 hover:text-orange-500 transition-colors flex items-center space-x-2 font-medium" data-lang="fr">
+                          <img src="https://flagcdn.com/w20/fr.png" alt="Français" class="w-4 h-3">
+                          <span>Français</span>
+                      </button>
+                  </div>
+              </div>
+              
+              <div class="text-gray-300">|</div>
+              
+              <div class="flex items-center space-x-4">
+                  <button class="bg-transparent border border-gray-300 text-gray-700 hover:border-orange-500 hover:text-orange-500 px-6 py-2 rounded-lg font-medium transition-all" data-text="sign-in" onclick="window.open('signin.html','_blank')">
+                      Sign In
+                  </button>
+                  <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold transition-all transform hover:scale-105" data-text="sign-up" onclick="window.open('signup.html','_blank')">
+                      Sign Up
+                  </button>
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <header id="header" class="bg-white shadow-sm">
+    <div class="container mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <!-- Branding -->
+        <a href="home.html" target="_blank" class="flex items-center space-x-2">
+          <span class="text-3xl font-heading font-extrabold text-navy tracking-wide">NSM</span>
+          <span class="text-3xl font-heading font-extrabold text-mango">Autos</span>
+        </a>
+        <!-- Search (seller header style; keep data-text for home script) -->
+        <div class="hidden md:flex flex-1 mx-8 max-w-xl">
+          <div class="flex items-center bg-gray-50 rounded-full border-2 border-gray-200 focus-within:border-orange-500 transition-colors w-full">
+            <input type="text" data-text="search-placeholder" placeholder="Identification Number / Product Number" class="flex-1 px-6 py-3 bg-transparent text-gray-700 placeholder-gray-500 focus:outline-none rounded-l-full" />
+            <button class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-bold flex items-center space-x-2 transition-all">
+              <i class="fa-solid fa-search"></i>
+              <span>Search</span>
+            </button>
+          </div>
+        </div>
+        <!-- Icons -->
+        <div class="hidden md:flex items-center space-x-6">
+          <a id="favorite-action" href="dashboard-saved.html" target="_blank" class="text-gray-700 hover:text-orange-500 font-medium transition-colors cursor-pointer flex items-center space-x-2">
+            <i class="fa-regular fa-heart text-xl"></i>
+            <span>Favourite</span>
+          </a>
+          <a id="compare-action" href="dashboard-compare.html" target="_blank" class="text-gray-700 hover:text-orange-500 font-medium transition-colors cursor-pointer flex items-center space-x-2">
+            <i class="fa-solid fa-code-compare text-xl"></i>
+            <span>Add to Compare</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex items-center justify-center space-x-10 mt-4 pt-4 border-t border-gray-100">
+        <a href="home.html" target="_blank" class="text-gray-700 hover:text-orange-500 font-medium transition-colors">Home</a>
+        <a href="inventory.html" target="_blank" class="text-gray-700 hover:text-orange-500 font-medium transition-colors">Inventory</a>
+        <a href="blog.html" target="_blank" class="text-gray-700 hover:text-orange-500 font-medium transition-colors">Blog</a>
+        <a href="about-us.html" target="_blank" class="text-gray-700 hover:text-orange-500 font-medium transition-colors">About Us</a>
+        <a href="contact-us.html" target="_blank" class="text-gray-700 hover:text-orange-500 font-medium transition-colors">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Title -->
+  <section class="bg-white py-10 border-b">
+    <div class="container mx-auto px-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800">All <span class="text-orange-500">Reviews</span></h1>
+        <p class="text-gray-600 mt-2">Only approved customer reviews are shown.</p>
+      </div>
+      <a href="home.html#testimonials" class="text-orange-500 font-semibold hover:underline">Back to Home</a>
+    </div>
+  </section>
+
+  <!-- Reviews Grid -->
+  <section class="py-10">
+    <div class="container mx-auto px-6">
+      <div id="reviewsGridAll" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div id="reviewsEmpty" class="hidden text-center text-gray-500 py-10">No approved reviews yet.</div>
+    </div>
+  </section>
+
+  <script>
+    (function(){
+      const grid = document.getElementById('reviewsGridAll');
+      const empty = document.getElementById('reviewsEmpty');
+      function normalizeUrl(u){
+        try {
+          var origin = window.__apiOrigin || ('http://' + ((location && location.hostname) ? location.hostname : 'localhost') + ':3003');
+          if (!u) return '';
+          var s = String(u);
+          if (/^https?:\/\/localhost:3000\//.test(s)) return origin + '/' + s.replace(/^https?:\/\/localhost:3000\//, '');
+          if (s.startsWith('/')) return origin + s;
+          return s;
+        } catch(_) { return u; }
+      }
+      function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c])); }
+      function starIcons(rating){
+        const n = Math.max(0, Math.min(5, Number(rating||0)));
+        let out = '';
+        for (let i=0;i<5;i++) out += '<i class="fa-solid fa-star text-yellow-400 text-sm' + (i < n ? '' : ' opacity-30') + '"></i>';
+        return out;
+      }
+      function countryFlag(country){
+        const map = { 'United States':'us','USA':'us','Canada':'ca','Mexico':'mx','Germany':'de','United Kingdom':'gb','UK':'gb','South Korea':'kr','Korea':'kr','Japan':'jp','China':'cn','France':'fr' };
+        const code = map[String(country||'').trim()] || null;
+        return code ? ('https://flagcdn.com/w20/' + code + '.png') : null;
+      }
+      function toCard(r){
+        const img = normalizeUrl(r.image_url || 'https://storage.googleapis.com/uxpilot-auth.appspot.com/fa6a459112-4e56cdda369556ebd935.png');
+        const title = escapeHtml(r.title);
+        const desc = escapeHtml(r.description);
+        const country = escapeHtml(r.country);
+        const flag = countryFlag(country);
+        const link = (r.listingId != null) ? ('product-detail.html?id=' + encodeURIComponent(r.listingId)) : null;
+        return (
+          '<div class="bg-white rounded-lg overflow-hidden group cursor-pointer shadow-lg hover:shadow-xl transition-all">'
+          + '<div class="overflow-hidden rounded-t-lg">'
+          +   '<img class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300" src="' + img + '" alt="Review image">'
+          + '</div>'
+          + '<div class="p-6">'
+          +   '<div class="flex items-center mb-3">'
+          +     '<div class="w-12 h-12 rounded-full mr-4 bg-gray-200 flex items-center justify-center text-gray-600">' + (r.buyer_email ? escapeHtml(String(r.buyer_email).charAt(0).toUpperCase()) : 'B') + '</div>'
+          +     '<div>'
+          +       '<h4 class="font-semibold text-gray-900">' + (r.buyer_email ? escapeHtml(r.buyer_email) : 'Verified Buyer') + '</h4>'
+          +       '<div class="flex items-center space-x-1">' + starIcons(r.rating) + '</div>'
+          +     '</div>'
+          +   '</div>'
+          +   '<h3 class="text-xl font-bold text-gray-900 mb-2">' + title + '</h3>'
+          +   '<p class="text-gray-600 mb-4">' + desc + '</p>'
+          +   '<div class="flex items-center space-x-2 text-gray-700">'
+          +     (flag ? ('<img src="' + flag + '" alt="' + country + ' flag" class="w-5 h-auto">') : '')
+          +     '<span>' + country + '</span>'
+          +   '</div>'
+          +   (link ? ('<div class="mt-3"><a class="text-orange-500 hover:underline" href="' + link + '" target="_blank">View product</a></div>') : '')
+          + '</div>'
+          + '</div>'
+        );
+      }
+      (async function loadAll(){
+        try{
+          const url = window.__apiOrigin + '/public/reviews?limit=100000';
+          const res = await fetch(url, { cache: 'no-store' });
+          if(!res.ok){ empty.classList.remove('hidden'); return; }
+          const data = await res.json();
+          if(!Array.isArray(data) || data.length === 0){ empty.classList.remove('hidden'); return; }
+          grid.innerHTML = data.map(toCard).join('');
+        }catch(e){ empty.classList.remove('hidden'); }
+      })();
+    })();
+  </script>
+  
+  <!-- COMPONENT: Footer (copied from Home) -->
+  <footer id="footer" class="bg-gray-900 text-white py-16">
+    <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+            <div class="lg:col-span-2">
+                <div class="flex items-center mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-br from-orange-400 to-orange-600 rounded-xl flex items-center justify-center">
+                        <i class="fa-solid fa-car text-white text-xl"></i>
+                    </div>
+                    <span class="ml-3 text-2xl font-bold">MangoCar</span>
+                </div>
+                <p class="text-gray-300 mb-6 max-w-md">
+                    Your trusted partner in finding the perfect pre-owned vehicle. Quality, transparency, and exceptional service are our commitments to you.
+                </p>
+                <div class="flex items-center space-x-4">
+                    <i class="fa-solid fa-phone text-orange-500"></i>
+                    <span class="font-semibold">(555) 123-CARS</span>
+                </div>
+                <div class="flex items-center space-x-4 mt-2">
+                    <i class="fa-solid fa-envelope text-orange-500"></i>
+                    <span>info@mangocar.com</span>
+                </div>
+                <div class="flex items-center space-x-4 mt-2">
+                    <i class="fa-solid fa-location-dot text-orange-500"></i>
+                    <span>123 Auto Plaza, Car City, CC 12345</span>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-lg font-bold mb-4">Inventory</h3>
+                <ul class="space-y-2 text-gray-300">
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">All Vehicles</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">SUVs</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Sedans</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Trucks</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Luxury Cars</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Under $15K</span></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="text-lg font-bold mb-4">Services</h3>
+                <ul class="space-y-2 text-gray-300">
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Financing</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Trade-In</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Extended Warranty</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Vehicle History</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Inspection</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Delivery</span></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="text-lg font-bold mb-4">Company</h3>
+                <ul class="space-y-2 text-gray-300">
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">About Us</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Our Team</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Careers</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Reviews</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Contact</span></li>
+                    <li><span class="hover:text-orange-500 transition-colors cursor-pointer">Blog</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 pt-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="text-gray-400 mb-4 md:mb-0">
+                    © 2024 MangoCar. All rights reserved.
+                </div>
+                <div class="flex items-center space-x-6">
+                    <span class="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">Privacy Policy</span>
+                    <span class="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">Terms of Service</span>
+                    <div class="flex items-center space-x-4 ml-8">
+                        <span class="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">
+                            <i class="fa-brands fa-facebook text-xl"></i>
+                        </span>
+                        <span class="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">
+                            <i class="fa-brands fa-twitter text-xl"></i>
+                        </span>
+                        <span class="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">
+                            <i class="fa-brands fa-instagram text-xl"></i>
+                        </span>
+                        <span class="text-gray-400 hover:text-orange-500 transition-colors cursor-pointer">
+                            <i class="fa-brands fa-youtube text-xl"></i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </footer>
+
+  <!-- Sticky header shadow effect -->
+  <script>
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 10) {
+          header.classList.add('shadow-xl');
+      } else {
+          header.classList.remove('shadow-xl');
+      }
+    });
+  </script>
+
+  <!-- Header search bar: navigate to inventory with query -->
+  <script>
+    (function(){
+      const inputEl = document.querySelector('input[data-text="search-placeholder"]');
+      const btnEl = inputEl ? inputEl.parentElement?.querySelector('button') : null;
+      function go(){
+        const q = (inputEl?.value || '').trim();
+        const url = 'inventory.html' + (q ? ('?q=' + encodeURIComponent(q)) : '');
+        window.open(url, '_blank');
+      }
+      if (inputEl) {
+        inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+      }
+      if (btnEl) {
+        btnEl.addEventListener('click', go);
+      }
+    })();
+  </script>
+
+  <!-- Header role-based replacement: show Dashboard link when signed in -->
+  <script>
+    (function(){
+      try {
+        var role = (localStorage.getItem('role') || localStorage.getItem('userRole') || '').toLowerCase();
+        if (!role || (role !== 'buyer' && role !== 'seller')) return;
+        var signInEl = document.querySelector('[data-text="sign-in"]');
+        var signUpEl = document.querySelector('[data-text="sign-up"]');
+        var container = (signInEl && signInEl.parentElement) || (signUpEl && signUpEl.parentElement);
+        if (!container) return;
+        if (signInEl) signInEl.remove();
+        if (signUpEl) signUpEl.remove();
+        var link = document.createElement('a');
+        link.textContent = role === 'buyer' ? 'Buyer Dashboard' : 'Seller Dashboard';
+        link.href = role === 'buyer' ? 'buyer-dashboard.html' : 'seller-dashboard.html';
+        link.className = 'bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold transition-all transform hover:scale-105';
+        container.appendChild(link);
+      } catch(e) { /* no-op */ }
+    })();
+  </script>
+
+  <!-- Protected header actions: Favourite and Compare -->
+  <script>
+    (function(){
+      function isSignedIn(){
+        try {
+          var role = (localStorage.getItem('role') || localStorage.getItem('userRole') || '').toLowerCase();
+          var token = localStorage.getItem('token');
+          var user = localStorage.getItem('user');
+          return !!(token || user || (role === 'buyer' || role === 'seller'));
+        } catch(_) { return false; }
+      }
+      function protectLink(id){
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', function(e){
+          if (!isSignedIn()) {
+            e.preventDefault();
+            alert('Please sign in to use this feature.');
+          }
+        });
+      }
+      protectLink('favorite-action');
+      protectLink('compare-action');
+    })();
+  </script>
+</body>
+</html>
